@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>cinnamon store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>🛍️ cinnamon  Store</h1>
+      <small>محصولات کاربردی و باکیفیت</small>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="جستجو محصول..." />
+      </div>
+
+      <div class="filters-wrap">
+        <select id="categoryFilter" aria-label="فیلتر دسته">
+          <option value="All">تمام کتگوری‌ها</option>
+          <option value="Kitchen">Kitchen</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Stationery">Stationery</option>
+          <option value="Fashion">Fashion</option>
+        </select>
+
+        <div class="price-filter">
+          <label>حداکثر قیمت: <span id="priceValue">6000</span> AFN</label>
+          <input id="priceRange"  type="range" min="0" max="10000" step="50" value="6000" />
+        </div>
+
+        <select id="currency" title="Currency">
+          <option value="AFN">AFN</option>
+          <option value="USD">USD</option>
+        </select>
+
+        <button id="themeToggle" class="icon-btn" title="تغییر تم">🌙</button>
+      </div>
+
+      <div class="actions">
+        <button id="wishlistBtn" class="icon-btn" title="لیست علاقه‌مندی‌ها">♡ <span id="wishCount">0</span></button>
+        <button id="cartIcon" class="icon-btn" title="مشاهده سبد">🛒 <span id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="productList" class="products grid"></section>
+  </main>
+  <div id="productModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeProductModal">&times;</button>
+      <div class="modal-body" id="productDetail"></div>
+    </div>
+  </div>
+  <aside id="cartDrawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-header">  <h3>سبد خرید</h3>
+      <button id="closeCart" class="icon-btn">✕</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <div class="promo">
+        <input id="discountCode" placeholder="کد تخفیف (مثال: SAVE10)" />
+        <button id="applyDiscount">اعمال</button>
+      </div>
+      <div class="totals">
+        <div>جمع جزئی: <span id="subtotal">0 AFN</span></div>
+        <div>تخفیف: <span id="discountAmount">0 AFN</span></div>
+        <div>جمع کل: <strong id="cartTotal">0 AFN</strong></div>
+      </div>
+      <div class="drawer-actions">
+        <button id="checkoutBtn" class="primary">پرداخت</button>
+        <button id="clearCart" class="danger">خالی کردن سبد</button>
+      </div>
+    </div>
+  </aside>
+
+  <aside id="wishDrawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>لیست علاقه‌مندی‌ها</h3>
+      <button id="closeWish" class="icon-btn">✕</button>
+    </div>
+    <div id="wishItems" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <small>محصول‌ی که دوست داری اینجا ذخیره می‌شود.</small>
+    </div>
+  </aside>
+
+
+  <div id="checkoutView" class="checkout hidden">
+    <div class="checkout-card">
+      <button id="backToShop" class="icon-btn">&larr; بازگشت</button>
+      <h2>Checkout</h2>
+      <div id="checkoutSummary"></div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <label>نام کامل
+          <input required name="name" />
+        </label>
+        <label>آدرس
+          <input required name="address" />
+        </label>
+        <label>تلفن
+          <input required name="phone" />
+        </label>
+        <button type="submit" class="primary">تأیید و پرداخت </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <template id="product-card-template">
+    <article class="product-card">
+      <div class="img-wrap"><img alt="" /></div>
+      <div class="prod-info">
+        <h3 class="p-name"></h3>
+        <div class="p-meta">
+          <span class="p-price"></span>
+          <span class="p-cat"></span>
+        </div>
+      </div>
+      <div class="prod-actions">
+        <button class="btn add-cart">افزودن به سبد</button>
+        <button class="btn detail">مشاهده</button>
+        <button class="icon-like">♡</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

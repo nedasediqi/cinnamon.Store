@@ -1,0 +1,150 @@
+:root{
+  --bg: #fbfdf9;
+  --card: #ffffff;
+  --muted: #6b6b6b;
+  --accent: #4a7c59;
+  --accent-2:#2f5b3f;
+  --danger:#e25656;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 8px 24px rgba(18,18,18,0.08);
+  --radius:14px;
+  --ff: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--ff);
+  background:var(--bg);
+  color:#111;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.site-header{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 20px;
+  background: linear-gradient(90deg,var(--accent), #86c28f);
+  color:#fff;
+  flex-wrap:wrap;
+}
+.brand h1{margin:0;font-size:1.2rem}
+.brand small{opacity:0.9;display:block;font-size:0.8rem}
+
+.controls{display:flex;gap:10px;align-items:center}
+.search-wrap input{
+  padding:8px 12px;border-radius:999px;border:none;width:220px;
+  outline:none;box-shadow:var(--shadow);
+}
+.filters-wrap{display:flex;gap:8px;align-items:center}
+.filters-wrap select,
+.filters-wrap input[type="range"]{
+  padding:8px;border-radius:10px;border:none;background:var(--glass);
+}
+
+/*فیلتر قیمت ها*/
+.price-filter{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:0.85rem;
+  font-weight:600;
+  color:var(rgb(177, 227, 130));
+}
+.price-filter .price-label{
+  color:#5cb85c;
+  font-size:0.9rem;
+  font-weight:bold;
+  direction:rtl;
+}
+.price-filter .price-label span{
+  margin:0 4px;
+  font-family:monospace;
+  color:#aded86; 
+  direction:ltr;
+  display:inline-block;
+}
+
+input[type="range"]{
+  accent-color:#aaef87; 
+}
+input[type="range"]::-webkit-slider-thumb{
+  background:#4a7c59;  
+  border-radius:50%;
+  cursor:pointer;
+}
+input[type="range"]::-moz-range-thumb{
+  background:#4a7c59;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.icon-btn{background:transparent;border:none;color:inherit;font-size:1.05rem;cursor:pointer;padding:6px 8px;border-radius:8px}
+.actions{display:flex;gap:6px;align-items:center}
+.actions .icon-btn{position:relative}
+.actions span{background:#e53935;color:#fff;border-radius:50%;padding:2px 6px;font-size:0.75rem;position:absolute;top:-6px;left:-8px}
+
+/* پرودکت ها */
+main{padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.product-card{
+  background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:12px;transition:transform .15s ease, box-shadow .15s ease;
+}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,0.12)}
+.img-wrap{height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,#f7f7f7,#fff)}
+.img-wrap img{max-width:100%;max-height:100%;object-fit:contain}
+.prod-info h3{font-size:1rem;margin:0}
+.p-meta{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--accent-2)}
+.prod-actions{display:flex;gap:8px;align-items:center}
+.btn{padding:8px 10px;border-radius:10px;border:none;cursor:pointer;background:var(--accent);color:#fff}
+.btn.detail{background:transparent;color:var(--accent-2);border:1px solid #eee}
+.icon-like{background:transparent;border:none;font-size:1.1rem;margin-left:auto;cursor:pointer}
+
+/* cart and wish */
+.drawer{
+  position:fixed;top:0;right:0;height:100vh;width:360px;background:var(--card);box-shadow:-10px 0 30px rgba(0,0,0,0.12);transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;z-index:80;border-left:1px solid #eee;padding:12px;
+}
+.drawer.visible{transform:translateX(0)}
+.drawer-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f0f0f0;padding-bottom:8px}
+.drawer-body{flex:1;overflow:auto;padding:8px}
+.drawer-footer{border-top:1px solid #f0f0f0;padding-top:8px}
+.cart-item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #eee}
+.cart-item img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.qty-controls{display:flex;gap:6px;align-items:center}
+.qty-controls button{padding:6px 8px;border-radius:6px;border:1px solid #ddd;background:#fafafa;cursor:pointer}
+
+/* totals  */
+.totals{margin:8px 0;font-size:0.95rem}
+.drawer-actions{display:flex;gap:8px;justify-content:space-between;margin-top:8px}
+.primary{background:var(--accent);color:#fff;border:none;padding:10px;border-radius:10px;cursor:pointer}
+.danger{background:var(--danger);color:#fff;border:none;padding:8px;border-radius:10px;cursor:pointer}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:90}
+.modal-card{background:var(--card);border-radius:14px;max-width:760px;width:95%;padding:18px;box-shadow:var(--shadow);position:relative}
+.modal-close{position:absolute;left:12px;top:8px;border:none;background:transparent;font-size:22px;cursor:pointer}
+
+/* چک اوت */
+.checkout{position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.25),transparent);display:flex;align-items:center;justify-content:center;z-index:95}
+.checkout-card{background:var(--card);padding:20px;border-radius:12px;width:90%;max-width:720px;box-shadow:var(--shadow)}
+.checkout-form{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.checkout-form input{padding:10px;border-radius:8px;border:1px solid #ddd}
+
+/* Toast */
+.toast{position:fixed;left:20px;bottom:20px;background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);transform:translateY(20px);opacity:0;transition:all .25s}
+.toast.show{opacity:1;transform:translateY(0)}
+
+
+.hidden{display:none}
+
+@media (max-width:720px){
+  .drawer{width:100%;right:0}
+  .controls{flex-direction:column;align-items:stretch;gap:8px}
+  .search-wrap input{width:100%}
+  .filters-wrap{flex-wrap:wrap}
+}
